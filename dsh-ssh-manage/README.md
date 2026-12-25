@@ -143,13 +143,13 @@ plugin_manager action=install_bundle target=<仓库绝对路径>/dsh-ssh-manage
 
 | | 要求 |
 | --- | --- |
-| **DSH** | **`>=0.2.1-rc.3 <0.3.0`**（实机验证版本：DSH Desktop `0.2.1-rc.3`） |
+| **DSH** | **`^0.4.0-alpha.1`**（实机验证版本：DSH `0.4.0-alpha.1`） |
 | **Node.js** | `>=20`（跟随 DSH 内置运行时） |
 | **平台** | 实机验证 macOS；测试套件只依赖 Node 内置模块，可跨平台运行 |
 | **网络** | 需要能访问目标 SSH 主机的 22 端口（或配置的端口） |
 
 - `package.json` 声明了 `engines.dsh`；DSH 在安装/启动前会做兼容性检查，不满足时阻止加载并提示。
-- 用到的 DSH 扩展点：`sidebar.panellist` / `main` 槽位、`ctx.locale`、`ctx.webServer.register`、`ctx.webServer.registerUpgrade`、`ctx.webServer.tapIndex`、`ctx.tools.register`、`connection.requestRejection`。
+- 用到的 DSH 扩展点：`sidebar.panellist` / `main` 槽位、`ctx.locale`、`ctx.webServer.register`、`ctx.webServer.registerUpgrade`、`ctx.webServer.tapIndex`、`ctx.tools.register`；连接信任检查优先交给宿主的 `webserver/authorize`，`connection.requestRejection` 仅在旧宿主存在时使用。
 - Host 侧在激活时会检查 `webServer.register` 是否存在，缺失时抛出明确错误。
 - 安装或更新插件后，Host 侧的终端传输路由（HTTP/SSE 与备用 WebSocket）和静态资源路由需要重启 DSH 才会生效；仅刷新页面只会更新浏览器端代码。
 
